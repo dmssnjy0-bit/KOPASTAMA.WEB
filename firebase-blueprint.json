@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "members": {
+      "title": "Member",
+      "description": "Organizational members data",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the member" },
+        "dob": { "type": "string", "description": "Date of birth in DD/MM/YYYY format" },
+        "address": { "type": "string", "description": "Home address" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "dob"]
+    },
+    "attendance": {
+      "title": "Attendance",
+      "description": "Daily attendance records",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "description": "Reference to member document ID" },
+        "name": { "type": "string", "description": "Member name at time of attendance" },
+        "dob": { "type": "string", "description": "Member DOB at time of attendance" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["hadir", "sakit", "izin"] },
+        "description": { "type": "string", "description": "Reason for sakit/izin" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "monthKey": { "type": "string", "description": "YYYY-MM format for monthly grouping" },
+        "dateKey": { "type": "string", "description": "YYYY-MM-DD format for daily unique check" }
+      },
+      "required": ["name", "timestamp", "status"]
+    },
+    "information": {
+      "title": "Information",
+      "description": "Landscape information images for carousel",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ads": {
+      "title": "Ads",
+      "description": "Overlay ads",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "messages": {
+      "title": "Message",
+      "description": "Messages from users who failed to login",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "name": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Global application settings",
+      "type": "object",
+      "properties": {
+        "attendanceEnabled": { "type": "boolean" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/members/{memberId}": { "schema": "members", "description": "List of all members" },
+    "/attendance/{attendanceId}": { "schema": "attendance", "description": "Flat list of attendance for querying and stats" },
+    "/information/{infoId}": { "schema": "information", "description": "Carousel items" },
+    "/ads/{adId}": { "schema": "ads", "description": "Ad items" },
+    "/messages/{messageId}": { "schema": "messages", "description": "Failed login messages" },
+    "/settings/global": { "schema": "settings", "description": "Global config like if attendance is open today" }
+  }
+}

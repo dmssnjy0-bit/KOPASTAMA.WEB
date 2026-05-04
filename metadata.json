@@ -1,0 +1,6 @@
+{
+  "name": "Kopastama",
+  "description": "Aplikasi manajemen organisasi dengan fitur absensi cerdas, AI Smart Kopastama, dan panel admin terpadu.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
